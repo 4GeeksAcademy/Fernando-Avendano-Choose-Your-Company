@@ -25,15 +25,19 @@ At the memory-bank stage, the repository contains:
   defines its objective, inputs, review procedure, output format, and
   acceptance criteria. Agent-runtime discovery remains unverified.
 
-These facts verify documentation and scaffolding work, not completion of any
-application or course milestone. The repository does not establish a completed
-implementation milestone.
+The public website now has a [static landing page](../uis/website/README.md)
+with native fallback navigation, SEO metadata, Organization structured data,
+a Tailwind build, and a provisional visual foundation.
+The application page has a frontend-only candidate form with blur, input, and
+submit validation;
+it does not submit or store data. Consent and full validation are blocked until
+an approved privacy policy is available. No course milestone is complete.
 
 ## Gaps
 
-- No implemented public website, internal backoffice, backend API, database,
-  company agent, MCP server, data pipeline, workflow, or deployment stack was
-  found. `uis/website` and `uis/backoffice` are described but do not exist.
+- No complete public website, internal backoffice, backend API, database,
+  company agent, MCP server, data pipeline, workflow, or deployment stack is
+  implemented. `uis/backoffice` does not exist.
 - There is no root workspace or Python project manifest and no root compose
   file. The root `.gitignore` is empty.
 - Agent tests and skills are templates/examples rather than configured
@@ -53,21 +57,20 @@ implementation milestone.
 2. **Backend organization:** the root README recommends a centralized FastAPI
    app; the services README describes one subfolder per service. Reconcile
    these instructions before selecting a concrete layout.
-3. **Next milestone scope:** choose the first deliverable and its acceptance
-   criteria. [company-choice.md](../company-choice.md) proposes an explainable
-   screening and shortlist agent, but does not establish that it is the next
-   approved implementation.
-4. **Technology and data:** confirm the frontend, persistence, AI, integration,
+3. **Public website form:** provide and approve a privacy policy before enabling
+   candidate consent or completing form validation. Recruitment and privacy
+   owners must review candidate-field necessity before real data collection.
+4. **Technology and data:** confirm persistence, AI, integration,
    deployment, and evaluation choices when needed. The context's entities and
    fields are proposals; its cited syllabus appendices are not in the repo.
 
 ## Recommended next steps
 
-1. Confirm scope and acceptance criteria with the project stakeholders, and
-   resolve or explicitly retain the documented open decisions.
+1. Provide an approved privacy policy for the candidate form and retain the
+   documented open decisions.
 2. When implementing a selected slice, review its directory README and use the
    existing `uis/`, `services/`, `agents/`, and data areas as appropriate;
-   create `uis/website` or `uis/backoffice` only when needed.
+   create `uis/backoffice` only when needed.
 3. Define privacy, consent, explainability, protected-attribute, and human
    approval controls before handling candidate data or automating decisions.
 4. Add component documentation and focused tests/evaluations for the selected
