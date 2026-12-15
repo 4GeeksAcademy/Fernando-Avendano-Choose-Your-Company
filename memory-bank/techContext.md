@@ -11,8 +11,9 @@ implemented project components.
 
 ## Existing repository and development environment
 
-The repository is a documentation-led monorepo scaffold. It has no runnable
-company frontend, backend, database, pipeline, MCP server, or deployment stack.
+The repository is a documentation-led monorepo scaffold. It has a runnable
+static public website scaffold, but no implemented company backend, database,
+pipeline, MCP server, or deployment stack.
 There is no root workspace package manifest, Python project manifest, or
 compose file.
 
@@ -28,6 +29,11 @@ compose file.
   present. There is no root workspace runner.
 - The data-analysis skill includes an example Python pandas cleaning script
   and a metrics reference. It is a snippet, not a configured company pipeline.
+- [uis/website](../uis/website/README.md) has a static landing page and a
+  candidate form with local validation, using Tailwind CSS and a Python local
+  server. The server defaults to loopback; `HOST=0.0.0.0` supports Codespaces
+  port forwarding. Consent and full validation are blocked until an approved
+  privacy policy exists; no applications or consent are submitted or stored.
 - Nexova's **legacy business systems**, described in the briefing and context,
   are HubSpot, legacy Zendesk, an in-house ATS, Google Workspace, and
   spreadsheets. No repository integration with these systems is established.
@@ -36,7 +42,7 @@ compose file.
 
 | Location | Intended responsibility |
 | --- | --- |
-| [uis/](../uis/) | User interfaces; `website/` is the public site and `backoffice/` the internal application. Neither exists yet. |
+| [uis/](../uis/) | User interfaces; `website/` is the public site and `backoffice/` is the future internal application. |
 | [services/](../services/) | Backend APIs, workers, and other company service logic. |
 | [data/raw/](../data/raw/) | Unmodified source data, with origin and privacy documented. |
 | [data/pipelines/](../data/pipelines/) | Ingestion, ETL/ELT, and transformations. |
@@ -93,9 +99,9 @@ approval. These requirements come from
   specific service. How to reconcile these directions is **not confirmed**;
   FastAPI is a documented recommendation, not an installed API.
 - The root README recommends a root `docker-compose.yml` for local
-  orchestration, but it does not exist. Deployment infrastructure and frontend
-  framework, database, AI provider, and integration choices are not established
-  by implemented components.
+  orchestration, but it does not exist. Deployment infrastructure, database,
+  AI provider, and integration choices are not established by implemented
+  components.
 - The proposed data model and future agents, pipelines, RAG systems, and
   workflows in the company documents are requirements or ideas, not existing
   implementations. Select architecture and integration details when the

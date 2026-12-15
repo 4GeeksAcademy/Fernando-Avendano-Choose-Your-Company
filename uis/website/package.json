@@ -1,0 +1,13 @@
+{
+  "name": "nexova-website",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./dist/styles.css --minify",
+    "dev": "npm run build && python3 -m http.server 3000 --bind \"${HOST:-127.0.0.1}\""
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}
